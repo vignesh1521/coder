@@ -4,6 +4,7 @@ export type TestResult = {
   actual: string | null;
   error: string | null;
   passed: boolean;
+  printed_instead: boolean;
 };
 export type RunResult = { error: string | null; results: TestResult[]; output: string };
 

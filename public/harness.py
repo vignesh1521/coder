@@ -35,11 +35,17 @@ def run(source, tests_json):
             error = _explain(e)
         else:
             for call, expected in json.loads(tests_json):
-                result = {"call": call, "expected": expected, "actual": None, "error": None, "passed": False}
+                result = {"call": call, "expected": expected, "actual": None, "error": None, "passed": False,
+                          "printed_instead": False}
+                before = output.tell()
                 try:
                     actual = eval(call, namespace)
                     result["actual"] = repr(actual)[:500]
                     result["passed"] = bool(_same(actual, eval(expected, {})))
+                    # The usual beginner mix-up: print the answer, return nothing.
+                    result["printed_instead"] = (
+                        not result["passed"] and actual is None and output.tell() > before
+                    )
                 except (Exception, SystemExit) as e:
                     result["error"] = _explain(e)
                 results.append(result)

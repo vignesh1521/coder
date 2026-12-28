@@ -160,6 +160,12 @@ function Workspace({ uid, saved, question, nextId }: Props & { uid: string; save
               <p className={`message ${allPassed ? "good" : "bad"}`}>
                 {allPassed ? "All tests passed. Well done!" : `${passed} of ${result.results.length} tests passed.`}
               </p>
+              {result.results.some((r) => r.printed_instead) && (
+                <p className="message tip">
+                  <strong>Tip:</strong> your function printed a value but didn&apos;t return one. Use{" "}
+                  <code>return</code> instead of <code>print</code>.
+                </p>
+              )}
               <ul className="results">
                 {result.results.map((r) => (
                   <li key={r.call} className={r.passed ? "pass" : "fail"}>

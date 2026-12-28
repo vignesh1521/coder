@@ -47,6 +47,7 @@ button:disabled { opacity: .55; cursor: default; }
 
 .message { padding: .8rem 1rem; border-radius: 12px; }
 .good { background: var(--good-bg); color: var(--good); font-weight: 600; }
+.tip { background: #fff3c4; }
 .bad { background: var(--bad-bg); color: var(--bad); }
 em { font-style: normal; font-size: .88rem; font-weight: 600; white-space: nowrap; color: var(--topic); }
 

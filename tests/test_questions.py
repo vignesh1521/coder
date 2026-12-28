@@ -47,6 +47,16 @@ class Harness(unittest.TestCase):
     def test_print_is_captured(self):
         self.assertEqual(run("print('hey')\ndef f(n): return True", self.Q)["output"], "hey\n")
 
+    def test_tip_only_when_printing_instead_of_returning(self):
+        def tip(source):
+            return run(source, self.Q)["results"][0]["printed_instead"]
+
+        self.assertTrue(tip("def f(n): print(True)"))
+        self.assertFalse(tip("def f(n): pass"))
+        self.assertFalse(tip("print('hi')\ndef f(n): pass"))
+        self.assertFalse(tip("def f(n):\n    print(n)\n    return False"))
+        self.assertFalse(tip("def f(n):\n    print(n)\n    return True"))
+
 
 if __name__ == "__main__":
     unittest.main()
